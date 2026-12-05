@@ -22,6 +22,7 @@ calculate_measure!
 PositionBounds
 GrossLeverage
 Turnover
+ProportionalTransactionCost
 ```
 
 ## Risk measures
