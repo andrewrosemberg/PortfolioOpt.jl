@@ -23,6 +23,7 @@ PositionBounds
 GrossLeverage
 Turnover
 ProportionalTransactionCost
+GroupExposure
 ```
 
 ## Risk measures
