@@ -220,13 +220,13 @@ And data, a 217-element Vector{Float64}:
     Dimension 1, [Dates.Date(&quot;2010-01-26&quot;), Dates.Date(&quot;2010-01-27&quot;), Dates.Date(&quot;2010-01-28&quot;), Dates.Date(&quot;2010-01-29&quot;), Dates.Date(&quot;2010-02-01&quot;), Dates.Date(&quot;2010-02-02&quot;), Dates.Date(&quot;2010-02-03&quot;), Dates.Date(&quot;2010-02-04&quot;), Dates.Date(&quot;2010-02-05&quot;), Dates.Date(&quot;2010-02-08&quot;)  …  Dates.Date(&quot;2010-11-17&quot;), Dates.Date(&quot;2010-11-18&quot;), Dates.Date(&quot;2010-11-19&quot;), Dates.Date(&quot;2010-11-22&quot;), Dates.Date(&quot;2010-11-23&quot;), Dates.Date(&quot;2010-11-24&quot;), Dates.Date(&quot;2010-11-26&quot;), Dates.Date(&quot;2010-11-29&quot;), Dates.Date(&quot;2010-11-30&quot;), Dates.Date(&quot;2010-12-01&quot;)]
 And data, a 216-element Vector{Float64}:
   0.004043437302106927
-  0.016121764134283106
+  0.0161217641342831
  -0.0129104283203946
- -0.021440976754650714
+ -0.02144097675465071
   0.005646570828875985
   0.004094095902237763
-  0.005522269626112103
- -0.021583212534241898
+  0.005522269626112104
+ -0.0215832125342419
  -0.003678643351424106
   0.0011680686489537598
   ⋮
@@ -236,9 +236,9 @@ And data, a 216-element Vector{Float64}:
  -0.007903859214212586
   0.009042132179019523
  -0.0010889711920195457
- -0.002862163132448594
+ -0.0028621631324485934
  -0.0044046965926032135
-  0.006408102031658544)), nothing)</code></pre><h3 id="Backtest-BenTal&#39;s-robust-return"><a class="docs-heading-anchor" href="#Backtest-BenTal&#39;s-robust-return">Backtest BenTal&#39;s robust return</a><a id="Backtest-BenTal&#39;s-robust-return-1"></a><a class="docs-heading-anchor-permalink" href="#Backtest-BenTal&#39;s-robust-return" title="Permalink"></a></h3><pre><code class="language-julia hljs">backtest_results[&quot;Ben-Tal&quot;], _ = sequential_backtest_market(
+  0.006408102031658545)), nothing)</code></pre><h3 id="Backtest-BenTal&#39;s-robust-return"><a class="docs-heading-anchor" href="#Backtest-BenTal&#39;s-robust-return">Backtest BenTal&#39;s robust return</a><a id="Backtest-BenTal&#39;s-robust-return-1"></a><a class="docs-heading-anchor-permalink" href="#Backtest-BenTal&#39;s-robust-return" title="Permalink"></a></h3><pre><code class="language-julia hljs">backtest_results[&quot;Ben-Tal&quot;], _ = sequential_backtest_market(
     VolumeMarketHistory(returns_series), date_range
 ) do market, past_returns, ext
     numD, numA = size(past_returns)
@@ -261,70 +261,70 @@ end</code></pre><pre class="documenter-example-output"><code class="nohighlight 
     Dimension 1, [Dates.Date(&quot;2010-01-26&quot;), Dates.Date(&quot;2010-01-27&quot;), Dates.Date(&quot;2010-01-28&quot;), Dates.Date(&quot;2010-01-29&quot;), Dates.Date(&quot;2010-02-01&quot;), Dates.Date(&quot;2010-02-02&quot;), Dates.Date(&quot;2010-02-03&quot;), Dates.Date(&quot;2010-02-04&quot;), Dates.Date(&quot;2010-02-05&quot;), Dates.Date(&quot;2010-02-08&quot;)  …  Dates.Date(&quot;2010-11-17&quot;), Dates.Date(&quot;2010-11-18&quot;), Dates.Date(&quot;2010-11-19&quot;), Dates.Date(&quot;2010-11-22&quot;), Dates.Date(&quot;2010-11-23&quot;), Dates.Date(&quot;2010-11-24&quot;), Dates.Date(&quot;2010-11-26&quot;), Dates.Date(&quot;2010-11-29&quot;), Dates.Date(&quot;2010-11-30&quot;), Dates.Date(&quot;2010-12-01&quot;)]
     Dimension 2, 1:6
 And data, a 216×6 Matrix{Float64}:
- 1.8028597595357776e-8  9.464980251081132e-9   …  0.34213870555179576
- 8.116150036169451e-9   4.2778920170371323e-8     0.33987665503174685
- 3.5273339635363873e-9  0.06512786732298187       0.3053917789153314
- 7.202131382994101e-9   0.07426018936342856       0.30683425948999343
- 3.500889306688124e-9   0.016657117337601352      0.29736377103059874
- 1.0975802816745137e-8  0.11106193587843531    …  0.23825015705270852
- 2.403694637750166e-9   0.12728422577066784       0.23520948507117967
- 5.733164149512462e-9   0.09070917768220992       0.2632203510736665
- 5.898256199524877e-9   0.1977868442995794        0.16075610775175478
- 1.3661072137748925e-8  0.07002215315773834       0.24190068373679477
+ 1.8028595010948793e-8  9.46497890501607e-9    …  0.34213870555209197
+ 8.11615007726631e-9    4.2778920736141746e-8     0.3398766550318071
+ 3.527603108199035e-9   0.0651278672856374        0.3053917789921631
+ 7.202111777024626e-9   0.07426018934767512       0.3068342594967702
+ 3.5008892698474982e-9  0.01665711733773411       0.2973637710291751
+ 1.0975852034869558e-8  0.11106193585192667    …  0.23825015707256583
+ 2.4036952962453036e-9  0.12728422577004597       0.2352094850700453
+ 5.733164150436859e-9   0.09070917768184976       0.263220351072347
+ 5.898256326907996e-9   0.19778684429888424       0.16075610775068921
+ 1.3661071990032117e-8  0.07002215315744183       0.24190068373554988
  ⋮                                             ⋱  ⋮
- 6.532961160058822e-9   8.764680959357894e-10     0.2632486123035871
- 6.181028689789488e-8   9.626863270476662e-9      0.16161959221057481
- 1.894884319662748e-8   2.3228561974942247e-9     0.16571945659166384
- 8.650343049066366e-8   9.144340498044285e-9   …  0.1346821384641227
- 6.035658272539817e-9   1.0897653439329299e-9     0.06102181303413794
- 2.5154253475042122e-8  6.947484052515095e-9      0.047455595859890384
- 2.5901466822231893e-8  4.394174380382992e-9      0.10990154183795445
- 2.4422213548094794e-8  1.0586506688354322e-9     0.13618941007303464
- 6.630189238844301e-10  6.053790491961917e-10  …  0.16557103065828765), :wealth =&gt; PortfolioOpt.WealthRecorder{Float64}(1-dimensional DenseAxisArray{Float64,1,...} with index sets:
+ 6.532961169286587e-9   8.764681000602918e-10     0.2632486123059609
+ 6.181028777677959e-8   9.626863413245073e-9      0.16161959221205782
+ 1.8948846637093645e-8  2.3228566190089886e-9     0.16571945659335655
+ 8.65034297932185e-8    9.144340297890785e-9   …  0.13468213846538252
+ 6.035188088556378e-9   1.0896771319285291e-9     0.0610218130375217
+ 2.515425448218671e-8   6.9474843327045466e-9     0.04745559586023522
+ 2.590146679257229e-8   4.394174375999359e-9      0.10990154183931712
+ 2.4423714567808856e-8  1.0587133147221527e-9     0.13618940830960177
+ 6.630277259378107e-10  6.054042882738692e-10  …  0.16557103093820846), :wealth =&gt; PortfolioOpt.WealthRecorder{Float64}(1-dimensional DenseAxisArray{Float64,1,...} with index sets:
     Dimension 1, [Dates.Date(&quot;2010-01-26&quot;), Dates.Date(&quot;2010-01-27&quot;), Dates.Date(&quot;2010-01-28&quot;), Dates.Date(&quot;2010-01-29&quot;), Dates.Date(&quot;2010-02-01&quot;), Dates.Date(&quot;2010-02-02&quot;), Dates.Date(&quot;2010-02-03&quot;), Dates.Date(&quot;2010-02-04&quot;), Dates.Date(&quot;2010-02-05&quot;), Dates.Date(&quot;2010-02-08&quot;)  …  Dates.Date(&quot;2010-11-18&quot;), Dates.Date(&quot;2010-11-19&quot;), Dates.Date(&quot;2010-11-22&quot;), Dates.Date(&quot;2010-11-23&quot;), Dates.Date(&quot;2010-11-24&quot;), Dates.Date(&quot;2010-11-26&quot;), Dates.Date(&quot;2010-11-29&quot;), Dates.Date(&quot;2010-11-30&quot;), Dates.Date(&quot;2010-12-01&quot;), Dates.Date(&quot;2010-12-02&quot;)]
 And data, a 217-element Vector{Float64}:
  1.0
- 1.0066086246115855
- 1.017083179392952
- 1.0109178577595466
- 0.9925294063534396
- 1.0007249686180222
- 1.0066715958189731
- 1.0109724707573686
- 0.9936291555237828
- 0.988381423455012
+ 1.0066086246115706
+ 1.01708317939294
+ 1.010917857763844
+ 0.9925294063578753
+ 1.0007249686224227
+ 1.006671595823844
+ 1.0109724707622187
+ 0.9936291555287123
+ 0.9883814234599668
  ⋮
- 1.1951478010985026
- 1.1937206520281047
- 1.197218012326242
- 1.1856607387363323
- 1.2034890713226047
- 1.2024061992026962
- 1.190345180942984
- 1.177483572889368
- 1.1875511390985902), :returns =&gt; PortfolioOpt.ReturnsRecorder{Float64}(1-dimensional DenseAxisArray{Float64,1,...} with index sets:
+ 1.1951478010874745
+ 1.193720652017063
+ 1.1972180123152338
+ 1.1856607387252143
+ 1.2034890713110782
+ 1.2024061991911592
+ 1.1903451809313372
+ 1.177483572880644
+ 1.187551139048223), :returns =&gt; PortfolioOpt.ReturnsRecorder{Float64}(1-dimensional DenseAxisArray{Float64,1,...} with index sets:
     Dimension 1, [Dates.Date(&quot;2010-01-26&quot;), Dates.Date(&quot;2010-01-27&quot;), Dates.Date(&quot;2010-01-28&quot;), Dates.Date(&quot;2010-01-29&quot;), Dates.Date(&quot;2010-02-01&quot;), Dates.Date(&quot;2010-02-02&quot;), Dates.Date(&quot;2010-02-03&quot;), Dates.Date(&quot;2010-02-04&quot;), Dates.Date(&quot;2010-02-05&quot;), Dates.Date(&quot;2010-02-08&quot;)  …  Dates.Date(&quot;2010-11-17&quot;), Dates.Date(&quot;2010-11-18&quot;), Dates.Date(&quot;2010-11-19&quot;), Dates.Date(&quot;2010-11-22&quot;), Dates.Date(&quot;2010-11-23&quot;), Dates.Date(&quot;2010-11-24&quot;), Dates.Date(&quot;2010-11-26&quot;), Dates.Date(&quot;2010-11-29&quot;), Dates.Date(&quot;2010-11-30&quot;), Dates.Date(&quot;2010-12-01&quot;)]
 And data, a 216-element Vector{Float64}:
-  0.006608624611585507
-  0.010405786842337408
- -0.006061767373918517
- -0.018189857133259577
-  0.008257248815118863
-  0.005942319206008423
-  0.004272371403204839
- -0.017155081602363634
- -0.0052813789124419525
-  0.000727296055090865
+  0.006608624611570627
+  0.010405786842340368
+ -0.006061767369681461
+ -0.01818985713304541
+  0.00825724881504645
+  0.005942319206452159
+  0.004272371403163685
+ -0.017155081602202717
+ -0.005281378912390317
+  0.0007272960550829367
   ⋮
- -0.0034598091781898213
- -0.001194119312344528
-  0.0029297979323682213
- -0.009653441120095993
-  0.015036622200439678
- -0.0008997772773445634
- -0.010030735260438425
- -0.010804939827140803
-  0.008550069352150646)), nothing)</code></pre><h3 id="Backtest-Betina&#39;s-robust-return"><a class="docs-heading-anchor" href="#Backtest-Betina&#39;s-robust-return">Backtest Betina&#39;s robust return</a><a id="Backtest-Betina&#39;s-robust-return-1"></a><a class="docs-heading-anchor-permalink" href="#Backtest-Betina&#39;s-robust-return" title="Permalink"></a></h3><pre><code class="language-julia hljs">backtest_results[&quot;Betina&quot;], _ = sequential_backtest_market(
+ -0.0034598091782515853
+ -0.001194119312367039
+  0.0029297979324236106
+ -0.00965344112027641
+  0.015036622200236197
+ -0.000899777277361748
+ -0.010030735260625935
+ -0.010804939824791034
+  0.008550069316847587)), nothing)</code></pre><h3 id="Backtest-Betina&#39;s-robust-return"><a class="docs-heading-anchor" href="#Backtest-Betina&#39;s-robust-return">Backtest Betina&#39;s robust return</a><a id="Backtest-Betina&#39;s-robust-return-1"></a><a class="docs-heading-anchor-permalink" href="#Backtest-Betina&#39;s-robust-return" title="Permalink"></a></h3><pre><code class="language-julia hljs">backtest_results[&quot;Betina&quot;], _ = sequential_backtest_market(
     VolumeMarketHistory(returns_series), date_range
 ) do market, past_returns, ext
     numD, numA = size(past_returns)
@@ -407,17 +407,17 @@ And data, a 216-element Vector{Float64}:
  -0.0036228011692084187
  -0.01545913043674663
  -0.006779289850526293
- -0.0003938374594896224
+ -0.0003938374594896225
   ⋮
- -0.0023183689985170276
+ -0.002318368998517027
  -0.000850554445289946
   0.002710034391647395
  -0.007780852242261342
   0.017966392334982484
  -0.0009766377143788293
  -0.015033305985349408
- -0.014394161056163774
-  0.010043887598505044)), nothing)</code></pre><h2 id="Plot"><a class="docs-heading-anchor" href="#Plot">Plot</a><a id="Plot-1"></a><a class="docs-heading-anchor-permalink" href="#Plot" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Plots
+ -0.014394161056163772
+  0.010043887598505042)), nothing)</code></pre><h2 id="Plot"><a class="docs-heading-anchor" href="#Plot">Plot</a><a id="Plot-1"></a><a class="docs-heading-anchor-permalink" href="#Plot" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Plots
 using Plots.PlotMeasures
 
 plt = plot(;
@@ -435,9 +435,9 @@ for (strategy_name, recorders) in backtest_results
         label=strategy_name,
     )
 end
-plt</code></pre><img src="ab92f086.svg" alt="Example block output"/><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p><script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/+esm';
+plt</code></pre><img src="f44d70e8.svg" alt="Example block output"/><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p><script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/+esm';
 mermaid.initialize({
     startOnLoad: true,
     theme: "neutral"
 });
-</script></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../stochastic_optimization/">« Stochastic optimization</a><a class="docs-footer-nextpage" href="../distributionally_robust_optimization/">Distributionally robust optimization »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 28 November 2026 19:18">Saturday 28 November 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+</script></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../stochastic_optimization/">« Stochastic optimization</a><a class="docs-footer-nextpage" href="../distributionally_robust_optimization/">Distributionally robust optimization »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 5 December 2026 14:21">Saturday 5 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
