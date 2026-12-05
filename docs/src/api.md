@@ -24,6 +24,7 @@ GrossLeverage
 Turnover
 ProportionalTransactionCost
 GroupExposure
+Cardinality
 ```
 
 ## Risk measures

@@ -30,6 +30,7 @@ Aqua = "0.8"
 Clarabel = "0.11"
 Distributions = "^0.25"
 ExplicitImports = "1"
+HiGHS = "1"
 JuMP = "~1"
 LinearAlgebra = "1"
 MarketData = "0.15, 0.16"
@@ -49,10 +50,11 @@ julia = "1.10"
 Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
 Clarabel = "61c947e1-3e6d-4ee4-985a-eec8c727bd6e"
 ExplicitImports = "7d51a73a-1435-4ff3-83d9-f097790105c7"
+HiGHS = "87dc4568-4c63-4d18-b0c0-bb2238e4078b"
 MarketData = "945b72a4-3b13-509d-9b46-1525bb5c06de"
 OptimalBids = "54ed2464-0158-49e7-9a8e-1c1697a616e3"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 TimeSeries = "9e3dc215-6440-5c97-bce1-76c03772f85e"
 
 [targets]
-test = ["Aqua", "Clarabel", "ExplicitImports", "MarketData", "OptimalBids", "Test", "TimeSeries"]
+test = ["Aqua", "Clarabel", "ExplicitImports", "HiGHS", "MarketData", "OptimalBids", "Test", "TimeSeries"]
