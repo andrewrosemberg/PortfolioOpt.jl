@@ -21,6 +21,10 @@ using JuMP.Containers: DenseAxisArray
 include("AmbiguitySet.jl")
 include("formulations.jl")
 include("market_interface.jl")
+include("position_bounds.jl")
+include("trading_terms.jl")
+include("group_exposure.jl")
+include("cardinality.jl")
 include("VolumeMarket.jl")
 include("DeterministicSamples.jl")
 include("estimated_mean_variance.jl")
@@ -57,6 +61,12 @@ export AmbiguitySet,
     CertaintyEquivalent,
     RiskConstraint,
     ConeRegularizer,
+    PositionBounds,
+    GrossLeverage,
+    Turnover,
+    ProportionalTransactionCost,
+    GroupExposure,
+    Cardinality,
     ObjectiveTerm,
     PortfolioFormulation,
     portfolio_model!,

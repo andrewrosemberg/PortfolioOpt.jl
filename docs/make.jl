@@ -39,6 +39,7 @@ end
 DocMeta.setdocmeta!(PortfolioOpt, :DocTestSetup, :(using PortfolioOpt); recursive=true)
 
 const EXAMPLES = [
+    "Constraints and transaction costs" => "examples/constraints_and_costs.md",
     "Stochastic optimization" => "examples/stochastic_optimization.md",
     "Robust optimization" => "examples/robust_optimization.md",
     "Distributionally robust optimization" => "examples/distributionally_robust_optimization.md",
@@ -68,6 +69,14 @@ makedocs(;
         "Package guide" => [
             "Getting started" => "guide/getting_started.md",
             "Concepts" => "guide/concepts.md",
+            "Constraints and costs" => [
+                "Position bounds" => "guide/position_bounds.md",
+                "Gross leverage" => "guide/gross_leverage.md",
+                "Turnover" => "guide/turnover.md",
+                "Transaction costs" => "guide/transaction_costs.md",
+                "Group limits" => "guide/group_limits.md",
+                "Cardinality" => "guide/cardinality.md",
+            ],
             "Extending PortfolioOpt" => "guide/extending.md",
             "Breaking changes in v2.0" => "guide/migration.md",
         ],

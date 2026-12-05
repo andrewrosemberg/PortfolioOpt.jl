@@ -16,6 +16,17 @@ AbstractPortfolioTerm
 calculate_measure!
 ```
 
+## Position and trading terms
+
+```@docs
+PositionBounds
+GrossLeverage
+Turnover
+ProportionalTransactionCost
+GroupExposure
+Cardinality
+```
+
 ## Risk measures
 
 ```@docs
