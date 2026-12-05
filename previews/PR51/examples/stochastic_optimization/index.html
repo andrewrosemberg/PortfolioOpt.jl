@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Stochastic optimization · PortfolioOpt.jl</title><meta name="title" content="Stochastic optimization · PortfolioOpt.jl"/><meta property="og:title" content="Stochastic optimization · PortfolioOpt.jl"/><meta property="twitter:title" content="Stochastic optimization · PortfolioOpt.jl"/><meta name="description" content="Documentation for PortfolioOpt.jl."/><meta property="og:description" content="Documentation for PortfolioOpt.jl."/><meta property="twitter:description" content="Documentation for PortfolioOpt.jl."/><meta property="og:url" content="https://andrewrosemberg.github.io/PortfolioOpt.jl/examples/stochastic_optimization/"/><meta property="twitter:url" content="https://andrewrosemberg.github.io/PortfolioOpt.jl/examples/stochastic_optimization/"/><link rel="canonical" href="https://andrewrosemberg.github.io/PortfolioOpt.jl/examples/stochastic_optimization/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script><link href="../../assets/figures.css" rel="stylesheet" type="text/css"/></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">PortfolioOpt.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><span class="tocitem">Theory</span><ul><li><a class="tocitem" href="../../theory/problem/">The portfolio problem</a></li><li><a class="tocitem" href="../../theory/measures/">Risk measures</a></li><li><a class="tocitem" href="../../theory/ambiguity/">Ambiguity sets</a></li><li><a class="tocitem" href="../../theory/robust_po/">Robust portfolio optimization</a></li></ul></li><li><span class="tocitem">Package guide</span><ul><li><a class="tocitem" href="../../guide/getting_started/">Getting started</a></li><li><a class="tocitem" href="../../guide/concepts/">Concepts</a></li><li><a class="tocitem" href="../../guide/extending/">Extending PortfolioOpt</a></li><li><a class="tocitem" href="../../guide/migration/">Breaking changes in v2.0</a></li></ul></li><li><span class="tocitem">Examples</span><ul><li class="is-active"><a class="tocitem" href>Stochastic optimization</a><ul class="internal"><li><a class="tocitem" href="#Empirical-Forecast"><span>Empirical Forecast</span></a></li><li><a class="tocitem" href="#Plot"><span>Plot</span></a></li></ul></li><li><a class="tocitem" href="../robust_optimization/">Robust optimization</a></li><li><a class="tocitem" href="../distributionally_robust_optimization/">Distributionally robust optimization</a></li><li><a class="tocitem" href="../model_assessment/">Model assessment</a></li></ul></li><li><a class="tocitem" href="../../api/">API reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Stochastic optimization</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Stochastic optimization</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/andrewrosemberg/PortfolioOpt.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/andrewrosemberg/PortfolioOpt.jl/blob/master/docs/src/examples/stochastic_optimization.jl" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Stochastic-Portfolio-Optimization"><a class="docs-heading-anchor" href="#Stochastic-Portfolio-Optimization">Stochastic Portfolio Optimization</a><a id="Stochastic-Portfolio-Optimization-1"></a><a class="docs-heading-anchor-permalink" href="#Stochastic-Portfolio-Optimization" title="Permalink"></a></h1><h2 id="Empirical-Forecast"><a class="docs-heading-anchor" href="#Empirical-Forecast">Empirical Forecast</a><a id="Empirical-Forecast-1"></a><a class="docs-heading-anchor-permalink" href="#Empirical-Forecast" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Clarabel
+using Distributions
+using PortfolioOpt
+using PortfolioOpt.TestUtils
+using MarketData # test data (loads the TimeSeries integration)</code></pre><p>Read Prices</p><pre><code class="language-julia hljs">prices = get_test_data();
+numD, numA = size(prices) # A: Assets    D: Days</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(316, 6)</code></pre><p>Calculating returns</p><pre><code class="language-julia hljs">returns_series = percentchange(prices);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">315×6 TimeSeries.TimeArray{Float64, 2, Dates.Date, Matrix{Float64}} 2009-09-02 to 2010-12-01
+┌────────────┬──────────────┬──────────────┬─────────────┬─────────────┬────────
+│<span class="sgr1">            </span>│<span class="sgr1"> AAPL         </span>│<span class="sgr1"> BA           </span>│<span class="sgr1"> DELL        </span>│<span class="sgr1"> CAT         </span>│<span class="sgr1"> EBAY </span> ⋯
+├────────────┼──────────────┼──────────────┼─────────────┼─────────────┼────────
+│ 2009-09-02 │ -0.000725953 │  -0.00758663 │  0.00920447 │ -0.00752737 │  -0.0 ⋯
+│ 2009-09-03 │   0.00829398 │   0.00123967 │ -0.00651466 │   0.0351643 │  0.00 ⋯
+│ 2009-09-04 │    0.0225758 │    0.0142385 │   0.0288525 │   0.0237567 │   0.0 ⋯
+│ 2009-09-08 │    0.0153837 │   0.00712106 │   0.0172084 │   0.0186511 │  -0.0 ⋯
+│ 2009-09-09 │    -0.010351 │    0.0208081 │ -0.00250627 │   0.0306579 │   0.0 ⋯
+│ 2009-09-10 │    0.0082973 │ -0.000791609 │    0.040201 │  0.00578393 │   0.0 ⋯
+│ 2009-09-11 │  -0.00231803 │    0.0170331 │  0.00241546 │  -0.0032861 │  0.00 ⋯
+│ 2009-09-14 │   0.00906134 │  -0.00740019 │  -0.0126506 │  0.00494539 │   0.0 ⋯
+│     ⋮      │      ⋮       │      ⋮       │      ⋮      │      ⋮      │       ⋱
+│ 2010-11-22 │    0.0216151 │   0.00691933 │  0.00431655 │  0.00035727 │   0.0 ⋯
+│ 2010-11-23 │   -0.0147753 │   -0.0067156 │  -0.0100287 │  -0.0163095 │  -0.0 ⋯
+│ 2010-11-24 │    0.0196612 │    0.0284591 │  0.00434153 │   0.0249304 │   0.0 ⋯
+│ 2010-11-26 │  0.000635324 │  -0.00932579 │  -0.0165706 │ -0.00661235 │ -0.00 ⋯
+│ 2010-11-29 │   0.00593651 │  -0.00679012 │ -0.00586081 │ -0.00546773 │  -0.0 ⋯
+│ 2010-11-30 │   -0.0180516 │  -0.00916718 │  -0.0257922 │   0.0111151 │  -0.0 ⋯
+│ 2010-12-01 │    0.0168729 │    0.0305786 │   0.0143722 │   0.0336879 │  0.00 ⋯
+└────────────┴──────────────┴──────────────┴─────────────┴─────────────┴────────
+<span class="sgr36">                                                  2 columns and 300 rows omitted</span></code></pre><p>Backtest Parameters</p><pre><code class="language-julia hljs">DEFAULT_SOLVER = optimizer_with_attributes(
+    Clarabel.Optimizer, &quot;verbose&quot; =&gt; false, &quot;max_iter&quot; =&gt; 900000
+)
+
+date_range = timestamp(returns_series)[100:end];</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">216-element Vector{Dates.Date}:
+ 2010-01-26
+ 2010-01-27
+ 2010-01-28
+ 2010-01-29
+ 2010-02-01
+ 2010-02-02
+ 2010-02-03
+ 2010-02-04
+ 2010-02-05
+ 2010-02-08
+ ⋮
+ 2010-11-18
+ 2010-11-19
+ 2010-11-22
+ 2010-11-23
+ 2010-11-24
+ 2010-11-26
+ 2010-11-29
+ 2010-11-30
+ 2010-12-01</code></pre><h3 id="Backtest-Markowitz"><a class="docs-heading-anchor" href="#Backtest-Markowitz">Backtest Markowitz</a><a id="Backtest-Markowitz-1"></a><a class="docs-heading-anchor-permalink" href="#Backtest-Markowitz" title="Permalink"></a></h3><pre><code class="language-julia hljs">backtest_results = Dict()
+backtest_results[&quot;EP_markowitz_limit_var&quot;], _ = sequential_backtest_market(
+    VolumeMarketHistory(returns_series), date_range
+) do market, past_returns, ext
+    max_std = 0.003 / market_budget(market)
+    k_back = 60
+
+    numD, numA = size(past_returns)
+    returns = values(past_returns)
+
+    Σ, r̄ = mean_variance(returns[(end - k_back):end, :])
+    d = MvNormal(r̄, Σ)
+
+    formulation = PortfolioFormulation(
+        MAX_SENSE,
+        ObjectiveTerm(ExpectedReturn(d)),
+        RiskConstraint(SqrtVariance(d), LessThan(max_std)),
+    )
+
+    pointers = change_bids!(market, formulation, DEFAULT_SOLVER)
+    return pointers
+end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(Dict{Symbol, StateRecorder}(:decisions =&gt; PortfolioOpt.DecisionRecorder{Float64}(2-dimensional DenseAxisArray{Float64,2,...} with index sets:
+    Dimension 1, [Dates.Date(&quot;2010-01-26&quot;), Dates.Date(&quot;2010-01-27&quot;), Dates.Date(&quot;2010-01-28&quot;), Dates.Date(&quot;2010-01-29&quot;), Dates.Date(&quot;2010-02-01&quot;), Dates.Date(&quot;2010-02-02&quot;), Dates.Date(&quot;2010-02-03&quot;), Dates.Date(&quot;2010-02-04&quot;), Dates.Date(&quot;2010-02-05&quot;), Dates.Date(&quot;2010-02-08&quot;)  …  Dates.Date(&quot;2010-11-17&quot;), Dates.Date(&quot;2010-11-18&quot;), Dates.Date(&quot;2010-11-19&quot;), Dates.Date(&quot;2010-11-22&quot;), Dates.Date(&quot;2010-11-23&quot;), Dates.Date(&quot;2010-11-24&quot;), Dates.Date(&quot;2010-11-26&quot;), Dates.Date(&quot;2010-11-29&quot;), Dates.Date(&quot;2010-11-30&quot;), Dates.Date(&quot;2010-12-01&quot;)]
+    Dimension 2, 1:6
+And data, a 216×6 Matrix{Float64}:
+ 1.5675642318464054e-9   0.05144715270484899    …  0.09209827474876428
+ 1.8556069888675237e-8   0.04853052246042225       0.09428148599897772
+ 1.790000614459141e-8    0.048740371103561074      0.09381626319259775
+ 8.407770208897487e-9    0.058674556937310496      0.09188010591365556
+ 1.7305119657722943e-8   0.05285998137488756       0.09340666944499049
+ 1.4735533072212015e-9   0.06205552106948004    …  0.09314427911474746
+ 1.7915746241658228e-9   0.05073447054922131       0.10098484633834394
+ 3.3087543289557956e-10  0.03243852154962387       0.11231199717444361
+ 2.545396940966355e-10   0.0102007144547216        0.11831835446118824
+ 5.551189184376748e-10   0.01177345383941962       0.11886019137232894
+ ⋮                                              ⋱  ⋮
+ 0.04580940034965969     2.337611151909836e-9      0.08561710387016182
+ 0.07810718519420937     2.0934154205993017e-9     0.06716557021179129
+ 0.059301843541738904    9.964692886764328e-10     0.0699476686369155
+ 0.07328125668998006     1.847332194106168e-9   …  0.06491294276949448
+ 0.08295525259064804     1.7267723408882035e-9     0.05738295551087874
+ 0.056991218905848635    3.875013446812048e-9      0.05729305038348909
+ 0.06407161913458104     2.7229521395117434e-9     0.06610489447778636
+ 0.08804816986293533     4.392255399392893e-10     0.07205944517099945
+ 0.06257505391881396     6.315854468176442e-9   …  0.07309061593630796), :wealth =&gt; PortfolioOpt.WealthRecorder{Float64}(1-dimensional DenseAxisArray{Float64,1,...} with index sets:
+    Dimension 1, [Dates.Date(&quot;2010-01-26&quot;), Dates.Date(&quot;2010-01-27&quot;), Dates.Date(&quot;2010-01-28&quot;), Dates.Date(&quot;2010-01-29&quot;), Dates.Date(&quot;2010-02-01&quot;), Dates.Date(&quot;2010-02-02&quot;), Dates.Date(&quot;2010-02-03&quot;), Dates.Date(&quot;2010-02-04&quot;), Dates.Date(&quot;2010-02-05&quot;), Dates.Date(&quot;2010-02-08&quot;)  …  Dates.Date(&quot;2010-11-18&quot;), Dates.Date(&quot;2010-11-19&quot;), Dates.Date(&quot;2010-11-22&quot;), Dates.Date(&quot;2010-11-23&quot;), Dates.Date(&quot;2010-11-24&quot;), Dates.Date(&quot;2010-11-26&quot;), Dates.Date(&quot;2010-11-29&quot;), Dates.Date(&quot;2010-11-30&quot;), Dates.Date(&quot;2010-12-01&quot;), Dates.Date(&quot;2010-12-02&quot;)]
+And data, a 217-element Vector{Float64}:
+ 1.0
+ 1.0012736399672937
+ 1.0078555816044246
+ 1.007127402046326
+ 1.0006991524397568
+ 1.0040926189777726
+ 1.006576050537131
+ 1.0083994131189848
+ 1.0016736206575285
+ 0.9999107374303842
+ ⋮
+ 1.0663402093898537
+ 1.065994854739874
+ 1.0677524675016525
+ 1.0630586508970963
+ 1.0688473959601
+ 1.0689768563336315
+ 1.0668095804030893
+ 1.0627391586584292
+ 1.068435815232509), :returns =&gt; PortfolioOpt.ReturnsRecorder{Float64}(1-dimensional DenseAxisArray{Float64,1,...} with index sets:
+    Dimension 1, [Dates.Date(&quot;2010-01-26&quot;), Dates.Date(&quot;2010-01-27&quot;), Dates.Date(&quot;2010-01-28&quot;), Dates.Date(&quot;2010-01-29&quot;), Dates.Date(&quot;2010-02-01&quot;), Dates.Date(&quot;2010-02-02&quot;), Dates.Date(&quot;2010-02-03&quot;), Dates.Date(&quot;2010-02-04&quot;), Dates.Date(&quot;2010-02-05&quot;), Dates.Date(&quot;2010-02-08&quot;)  …  Dates.Date(&quot;2010-11-17&quot;), Dates.Date(&quot;2010-11-18&quot;), Dates.Date(&quot;2010-11-19&quot;), Dates.Date(&quot;2010-11-22&quot;), Dates.Date(&quot;2010-11-23&quot;), Dates.Date(&quot;2010-11-24&quot;), Dates.Date(&quot;2010-11-26&quot;), Dates.Date(&quot;2010-11-29&quot;), Dates.Date(&quot;2010-11-30&quot;), Dates.Date(&quot;2010-12-01&quot;)]
+And data, a 216-element Vector{Float64}:
+  0.00127363996729368
+  0.00657356927657246
+ -0.0007225038699885216
+ -0.006382757130337185
+  0.003391095645221949
+  0.002473309246996395
+  0.0018114503925271037
+ -0.00666977030525377
+ -0.0017599377589550239
+  0.0005509096179893925
+  ⋮
+ -0.0004850262117022345
+ -0.000323869105692989
+  0.0016488004177162893
+ -0.004395978232238532
+  0.0054453675327496695
+  0.00012112147535824244
+ -0.0020274301709163655
+ -0.0038155091774879288
+  0.005360352564095944)), nothing)</code></pre><h3 id="Backtest-Sampled-CVAR"><a class="docs-heading-anchor" href="#Backtest-Sampled-CVAR">Backtest Sampled CVAR</a><a id="Backtest-Sampled-CVAR-1"></a><a class="docs-heading-anchor-permalink" href="#Backtest-Sampled-CVAR" title="Permalink"></a></h3><pre><code class="language-julia hljs">backtest_results[&quot;EP_limit_cvar&quot;], _ = sequential_backtest_market(
+    VolumeMarketHistory(returns_series), date_range
+) do market, past_returns, ext
+    numD, numA = size(past_returns)
+    returns = values(past_returns)
+
+    R = -0.001 / market_budget(market)
+    d = DeterministicSamples(returns&#39;[:, :])
+
+    formulation = PortfolioFormulation(
+        MAX_SENSE,
+        ObjectiveTerm(ExpectedReturn(d)),
+        RiskConstraint(ConditionalExpectedReturn(d), GreaterThan(R)),
+    )
+
+    pointers = change_bids!(market, formulation, DEFAULT_SOLVER)
+    return pointers
+end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(Dict{Symbol, StateRecorder}(:decisions =&gt; PortfolioOpt.DecisionRecorder{Float64}(2-dimensional DenseAxisArray{Float64,2,...} with index sets:
+    Dimension 1, [Dates.Date(&quot;2010-01-26&quot;), Dates.Date(&quot;2010-01-27&quot;), Dates.Date(&quot;2010-01-28&quot;), Dates.Date(&quot;2010-01-29&quot;), Dates.Date(&quot;2010-02-01&quot;), Dates.Date(&quot;2010-02-02&quot;), Dates.Date(&quot;2010-02-03&quot;), Dates.Date(&quot;2010-02-04&quot;), Dates.Date(&quot;2010-02-05&quot;), Dates.Date(&quot;2010-02-08&quot;)  …  Dates.Date(&quot;2010-11-17&quot;), Dates.Date(&quot;2010-11-18&quot;), Dates.Date(&quot;2010-11-19&quot;), Dates.Date(&quot;2010-11-22&quot;), Dates.Date(&quot;2010-11-23&quot;), Dates.Date(&quot;2010-11-24&quot;), Dates.Date(&quot;2010-11-26&quot;), Dates.Date(&quot;2010-11-29&quot;), Dates.Date(&quot;2010-11-30&quot;), Dates.Date(&quot;2010-12-01&quot;)]
+    Dimension 2, 1:6
+And data, a 216×6 Matrix{Float64}:
+ 3.1978737811804776e-11  6.615209256846321e-11   …  0.023077084692263362
+ 1.6116419169312652e-10  3.868342463531409e-10      0.023128705068220103
+ 2.0347311601226302e-10  0.009049684837284142       0.01887678539965875
+ 1.0494392724361268e-9   0.009078765432001807       0.018937434490117963
+ 3.1219934217445934e-11  0.0077413562389193145      0.017488560366680037
+ 1.7750185748203858e-10  0.008532769193075058    …  0.01712926328680526
+ 2.6207465352921836e-11  5.565674798060366e-9       0.02168651139223997
+ 6.423754487310573e-10   1.553507666083031e-8       0.021737892550969598
+ 1.432030170971016e-11   2.388283786033779e-10      0.020413628181297695
+ 5.633386188860592e-10   4.619506123267131e-9       0.020480032441891814
+ ⋮                                               ⋱  ⋮
+ 0.010688154157498882    1.7741156191800194e-11     0.013503506170699377
+ 0.009224752601348609    6.291385807102055e-11      0.01289075104473524
+ 0.00923170009287387     1.1395895757416342e-10     0.012900470385422223
+ 0.012177879694256384    3.2863600429867397e-12  …  0.012445679720610647
+ 0.013857340714055569    1.3756724888162289e-10     0.011193753379672197
+ 0.012168538103052452    6.038883375232328e-12      0.007963397787027357
+ 0.013876141616997052    1.6124847982859245e-10     0.011208938090790037
+ 0.013888160537476118    4.841801196799965e-11      0.011218596681005158
+ 0.012198319483048769    2.6999232880642732e-12  …  0.007982888087804039), :wealth =&gt; PortfolioOpt.WealthRecorder{Float64}(1-dimensional DenseAxisArray{Float64,1,...} with index sets:
+    Dimension 1, [Dates.Date(&quot;2010-01-26&quot;), Dates.Date(&quot;2010-01-27&quot;), Dates.Date(&quot;2010-01-28&quot;), Dates.Date(&quot;2010-01-29&quot;), Dates.Date(&quot;2010-02-01&quot;), Dates.Date(&quot;2010-02-02&quot;), Dates.Date(&quot;2010-02-03&quot;), Dates.Date(&quot;2010-02-04&quot;), Dates.Date(&quot;2010-02-05&quot;), Dates.Date(&quot;2010-02-08&quot;)  …  Dates.Date(&quot;2010-11-18&quot;), Dates.Date(&quot;2010-11-19&quot;), Dates.Date(&quot;2010-11-22&quot;), Dates.Date(&quot;2010-11-23&quot;), Dates.Date(&quot;2010-11-24&quot;), Dates.Date(&quot;2010-11-26&quot;), Dates.Date(&quot;2010-11-29&quot;), Dates.Date(&quot;2010-11-30&quot;), Dates.Date(&quot;2010-12-01&quot;), Dates.Date(&quot;2010-12-02&quot;)]
+And data, a 217-element Vector{Float64}:
+ 1.0
+ 1.000334753722695
+ 1.0010788407725124
+ 1.00094055911287
+ 0.99970931503431
+ 1.0003015687354355
+ 1.000750667784808
+ 1.0012266666753435
+ 1.000143506445019
+ 0.9998666489169328
+ ⋮
+ 1.0051452311081412
+ 1.0052451304204941
+ 1.0053820692632074
+ 1.0048180110479348
+ 1.0052687075870483
+ 1.0053143344357307
+ 1.0053688618805157
+ 1.005034333722581
+ 1.005689514893785), :returns =&gt; PortfolioOpt.ReturnsRecorder{Float64}(1-dimensional DenseAxisArray{Float64,1,...} with index sets:
+    Dimension 1, [Dates.Date(&quot;2010-01-26&quot;), Dates.Date(&quot;2010-01-27&quot;), Dates.Date(&quot;2010-01-28&quot;), Dates.Date(&quot;2010-01-29&quot;), Dates.Date(&quot;2010-02-01&quot;), Dates.Date(&quot;2010-02-02&quot;), Dates.Date(&quot;2010-02-03&quot;), Dates.Date(&quot;2010-02-04&quot;), Dates.Date(&quot;2010-02-05&quot;), Dates.Date(&quot;2010-02-08&quot;)  …  Dates.Date(&quot;2010-11-17&quot;), Dates.Date(&quot;2010-11-18&quot;), Dates.Date(&quot;2010-11-19&quot;), Dates.Date(&quot;2010-11-22&quot;), Dates.Date(&quot;2010-11-23&quot;), Dates.Date(&quot;2010-11-24&quot;), Dates.Date(&quot;2010-11-26&quot;), Dates.Date(&quot;2010-11-29&quot;), Dates.Date(&quot;2010-11-30&quot;), Dates.Date(&quot;2010-12-01&quot;)]
+And data, a 216-element Vector{Float64}:
+  0.00033475372269502164
+  0.0007438380472619901
+ -0.00013813263652209633
+ -0.0012300871089200118
+  0.0005924259104308487
+  0.0004489636559704175
+  0.00047564184152797513
+ -0.0010818331816123878
+ -0.0002768178029474079
+  0.00011264574830188586
+  ⋮
+ -0.00017039574164019004
+  9.938793844029039e-5
+  0.00013622432834472478
+ -0.0005610386663112907
+  0.00044853549016654306
+  4.5387714088759394e-5
+  5.4239199539078755e-5
+ -0.00033274171363224884
+  0.0006518992926114056)), nothing)</code></pre><h2 id="Plot"><a class="docs-heading-anchor" href="#Plot">Plot</a><a id="Plot-1"></a><a class="docs-heading-anchor-permalink" href="#Plot" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Plots
+using Plots.PlotMeasures
+
+plt = plot(;
+    title=&quot;Culmulative Wealth&quot;,
+    xlabel=&quot;Time&quot;,
+    ylabel=&quot;Wealth&quot;,
+    legend=:outertopright,
+    left_margin=10mm,
+);
+for (strategy_name, recorders) in backtest_results
+    plot!(
+        plt,
+        axes(get_records(recorders[:wealth]), 1),
+        get_records(recorders[:wealth]).data;
+        label=strategy_name,
+    )
+end
+plt</code></pre><img src="162ebc90.svg" alt="Example block output"/><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p><script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/+esm';
+mermaid.initialize({
+    startOnLoad: true,
+    theme: "neutral"
+});
+</script></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../guide/migration/">« Breaking changes in v2.0</a><a class="docs-footer-nextpage" href="../robust_optimization/">Robust optimization »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 5 December 2026 14:10">Saturday 5 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
