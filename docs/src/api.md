@@ -16,6 +16,12 @@ AbstractPortfolioTerm
 calculate_measure!
 ```
 
+## Position and trading terms
+
+```@docs
+PositionBounds
+```
+
 ## Risk measures
 
 ```@docs
