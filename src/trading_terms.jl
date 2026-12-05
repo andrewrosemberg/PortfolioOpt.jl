@@ -25,3 +25,36 @@ constraints still apply: [`VolumeMarket`](@ref) also caps gross investment by it
 struct GrossLeverage <: AbstractPortfolioTerm end
 
 calculate_measure!(::GrossLeverage, w) = sum(_absolute_values!(w))
+
+"""
+    Turnover(w0::AbstractVector)
+
+Total traded amount relative to current holdings `w0`,
+
+```math
+T(w) = \\lVert w - w_0 \\rVert_1 = \\sum_i |w_i - w_{0,i}|.
+```
+
+Uses nonnegative auxiliary variables ``t_i \\geq \\pm(w_i - w_{0,i})`` and returns
+``\\sum_i t_i``. Use `RiskConstraint(Turnover(w0), LessThan(τ))` for a turnover limit, or a
+negative objective weight in a maximization (positive in a minimization). Lower bounds and
+equalities do not enforce the norm's value; an unpenalized recorded value may be slack.
+
+`w0` must be finite, have length `length(w)`, and use the same units as `w`. This is the full
+sum of purchases and sales, without a factor of one half. Holdings are a snapshot; construct
+a new term after each rebalance, including any intervening price drift in `w0`.
+"""
+struct Turnover{V<:AbstractVector{<:Real}} <: AbstractPortfolioTerm
+    w0::V
+
+    function Turnover(w0::AbstractVector{<:Real})
+        all(isfinite, w0) || throw(ArgumentError("current holdings must be finite"))
+        holdings = collect(w0)
+        return new{typeof(holdings)}(holdings)
+    end
+end
+
+function calculate_measure!(m::Turnover, w)
+    _check_portfolio_length(w, m.w0)
+    return sum(_absolute_values!(collect(w) .- m.w0))
+end

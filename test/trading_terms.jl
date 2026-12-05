@@ -37,4 +37,44 @@
         @test isapprox(portfolio_weights(f_zero, 2, DEFAULT_SOLVER), zeros(2); atol=1e-6)
     end
 
+    @testset "Turnover" begin
+        w0 = [0.4, 0.6]
+        d = DeterministicSamples(reshape([0.3, 0.1], 2, 1))
+        con = RiskConstraint(Turnover(w0), LessThan(0.4))
+        f = PortfolioFormulation(MAX_SENSE, ObjectiveTerm(ExpectedReturn(d)), con)
+        model, w, pointers = build_portfolio_model(
+            VolumeMarket(2), f, DEFAULT_SOLVER; record_measures=true
+        )
+        optimize!(model)
+        @test termination_status(model) == MOI.OPTIMAL
+        @test isapprox(value.(w), [0.6, 0.4]; atol=1e-6)
+        @test isapprox(norm(value.(w) - w0, 1), 0.4; atol=1e-6)
+        @test isapprox(value(pointers[uid(con)]), 0.4; atol=1e-6)
+        @test isapprox(objective_value(model), 0.22; atol=1e-6)
+        fix.(w, [0.7, 0.3]; force=true)
+        optimize!(model)
+        @test termination_status(model) == MOI.INFEASIBLE
+
+        f_zero = PortfolioFormulation(
+            MAX_SENSE,
+            ObjectiveTerm(ExpectedReturn(d)),
+            RiskConstraint(Turnover(w0), LessThan(0.0)),
+        )
+        @test isapprox(portfolio_weights(f_zero, 2, DEFAULT_SOLVER), w0; atol=1e-6)
+
+        model = Model(DEFAULT_SOLVER)
+        w = @variable(model, [1:2])
+        fix.(w, [0.1, -0.1])
+        p1 = calculate_measure!(Turnover([-0.2, 0.3]), w)
+        p2 = calculate_measure!(Turnover([-0.2, 0.3]), w .+ 0.0)
+        @objective(model, Min, p1 + p2)
+        optimize!(model)
+        @test termination_status(model) == MOI.OPTIMAL
+        @test isapprox(value(p1), 0.7; atol=1e-6)
+        @test isapprox(value(p2), 0.7; atol=1e-6)
+        @test_throws DimensionMismatch calculate_measure!(Turnover([0.0]), w)
+        @test_throws ArgumentError Turnover([Inf])
+        @test_throws ArgumentError Turnover([NaN])
+    end
+
 end

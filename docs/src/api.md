@@ -21,6 +21,7 @@ calculate_measure!
 ```@docs
 PositionBounds
 GrossLeverage
+Turnover
 ```
 
 ## Risk measures
