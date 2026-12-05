@@ -20,6 +20,7 @@ calculate_measure!
 
 ```@docs
 PositionBounds
+GrossLeverage
 ```
 
 ## Risk measures

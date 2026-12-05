@@ -22,6 +22,7 @@ include("AmbiguitySet.jl")
 include("formulations.jl")
 include("market_interface.jl")
 include("position_bounds.jl")
+include("trading_terms.jl")
 include("VolumeMarket.jl")
 include("DeterministicSamples.jl")
 include("estimated_mean_variance.jl")
@@ -59,6 +60,7 @@ export AmbiguitySet,
     RiskConstraint,
     ConeRegularizer,
     PositionBounds,
+    GrossLeverage,
     ObjectiveTerm,
     PortfolioFormulation,
     portfolio_model!,
